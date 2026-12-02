@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des voitures{% endblock %}
+
+{% block body %}
+
+    <h1>Liste des voitures</h1>
+
+    <a href="{{ path('add_voiture') }}"
+       class="btn btn-success mb-4">
+        + Ajouter une voiture
+    </a>
+
+    <div class="row">
+
+        {% for voiture in voitures %}
+
+            <div class="col-md-4 mb-4">
+
+                <div class="card h-100 shadow">
+
+                    <img src="{{ voiture.image }}"
+                         class="card-img-top"
+                         style="height: 220px; object-fit: cover;"
+                         alt="{{ voiture.nomVoiture }}">
+
+                    <div class="card-body">
+
+                        <h4 class="card-title">
+                            {{ voiture.nomVoiture }}
+                        </h4>
+
+                        <p>
+                            <strong>Marque :</strong>
+                            {{ voiture.marque.nomMarque }}
+                        </p>
+
+                        <p>
+                            <strong>Puissance :</strong>
+                            {{ voiture.puissance }} ch
+                        </p>
+
+                        <p>
+                            {{ voiture.caracteristique }}
+                        </p>
+                        <a href="{{ path('edit_voiture', {'id': voiture.id}) }}" class="btn btn-warning">
+                            Modifier
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% else %}
+
+            <p>Aucune voiture disponible.</p>
+
+        {% endfor %}
+
+    </div>
+
+{% endblock %}

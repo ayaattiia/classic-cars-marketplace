@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block body %}
+
+    <h1>Créer un compte</h1>
+
+    {{ form_start(form) }}
+
+        {{ form_errors(form) }}
+
+        {{ form_widget(form) }}
+
+    {{ form_end(form) }}
+
+{% endblock %}

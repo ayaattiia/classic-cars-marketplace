@@ -1,0 +1,68 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block body %}
+
+    <h1>Connexion</h1>
+
+    <div class="card shadow p-4 mx-auto"
+         style="max-width: 500px;">
+
+        <form method="post" action="{{ path('app_login') }}">
+
+            {% if error %}
+                <div class="alert alert-danger">
+                    Email ou mot de passe incorrect.
+                </div>
+            {% endif %}
+
+            <div class="mb-3">
+
+                <label class="form-label">Adresse email</label>
+
+                <input type="email"
+                       name="_username"
+                       value="{{ last_username }}"
+                       class="form-control"
+                       autocomplete="email"
+                       required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">Mot de passe</label>
+
+                <input type="password"
+                       name="_password"
+                       class="form-control"
+                       autocomplete="current-password"
+                       required>
+
+            </div>
+
+            <input type="hidden"
+                   name="_csrf_token"
+                   value="{{ csrf_token('authenticate') }}">
+
+            <button type="submit"
+                    class="btn btn-dark w-100">
+                Se connecter
+            </button>
+
+        </form>
+
+        <p class="text-center mt-3">
+
+            Pas encore de compte ?
+
+            <a href="{{ path('app_register') }}">
+                S'inscrire
+            </a>
+
+        </p>
+
+    </div>
+
+{% endblock %}

@@ -1,0 +1,182 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Old Cars - Automobile Heritage{% endblock %}
+
+{% block body_class %}home-page{% endblock %}
+
+{% block main_class %}container-fluid p-0{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/home.css') }}">
+{% endblock %}
+
+{% block body %}
+
+<main class="oldcars-home">
+
+    <!-- SECTION HERO -->
+
+    <section class="hero">
+
+        <p class="subtitle">
+            AUTOMOBILE HERITAGE
+        </p>
+
+        <h1>Legends never fade.</h1>
+
+        <p class="hero-description">
+            Découvrez les voitures qui ont marqué
+            l'histoire de l'automobile.
+        </p>
+
+        <div class="hero-car">
+
+            <span class="background-title">
+                911 CLASSIC
+            </span>
+
+            <img src="{{ asset('images/hero.png') }}"
+                 alt="Porsche 911 Classic">
+
+        </div>
+
+        <a href="#collection" class="btn-red">
+            Découvrir notre univers
+        </a>
+
+        <div class="row stats">
+
+            <div class="col-4">
+                <h3>Héritage</h3>
+                <p>Des modèles mythiques</p>
+            </div>
+
+            <div class="col-4">
+                <h3>Design</h3>
+                <p>Des lignes intemporelles</p>
+            </div>
+
+            <div class="col-4">
+                <h3>Passion</h3>
+                <p>L'art automobile</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SECTION PRESENTATION -->
+
+    <section class="about container py-5">
+
+        <div class="row align-items-center g-5">
+
+            <div class="col-md-6">
+
+                <p class="subtitle">NOTRE UNIVERS</p>
+
+                <h2>
+                    Plus qu'une voiture.
+                    <span>Une légende.</span>
+                </h2>
+
+                <p>
+                    Chaque voiture possède une histoire,
+                    une identité et un caractère unique.
+                </p>
+
+                <p>
+                    Old Cars vous invite à découvrir les
+                    marques emblématiques et les automobiles
+                    qui ont traversé les générations.
+                </p>
+
+                <a href="#collection" class="btn-red">
+                    En savoir plus
+                </a>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <img src="{{ asset('images/detail.jpg') }}"
+                     class="about-image"
+                     alt="Détail automobile">
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SECTION COLLECTION -->
+
+    <section class="collection" id="collection">
+
+        <img src="{{ asset('images/collection.png') }}"
+             class="collection-image"
+             alt="Collection automobile">
+
+        <div class="collection-content">
+
+            <p class="subtitle">THE TIMELESS COLLECTION</p>
+
+            <h2>Le passé. Le présent. La passion.</h2>
+
+            <p>
+                Explorez notre collection de voitures
+                et découvrez les marques de légende.
+            </p>
+
+            {% if app.user %}
+
+                <a href="{{ path('app_voiture') }}"
+                   class="btn-red">
+                    Voir les voitures
+                </a>
+
+                <a href="{{ path('app_marque') }}"
+                   class="btn-outline-custom">
+                    Voir les marques
+                </a>
+
+            {% else %}
+
+                <a href="{{ path('app_login') }}"
+                   class="btn-red">
+                    Accéder à la collection
+                </a>
+
+                <a href="{{ path('app_register') }}"
+                   class="btn-outline-custom">
+                    Créer un compte
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer class="home-footer">
+
+        <h3>OLD CARS</h3>
+
+        <p>Driven by passion. Inspired by history.</p>
+
+        <hr>
+
+        <p>
+            © {{ "now"|date("Y") }} Old Cars.
+            Tous droits réservés.
+        </p>
+
+    </footer>
+
+</main>
+
+{% endblock %}

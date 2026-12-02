@@ -1,0 +1,69 @@
+<?php
+
+namespace App\Controller;
+
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+use App\Repository\VoitureRepository;
+use Symfony\Component\HttpFoundation\Request;
+use Doctrine\ORM\EntityManagerInterface;
+use App\Entity\Voiture;
+use App\Form\VoitureType;
+
+final class VoitureController extends AbstractController
+{
+    #[Route('/voiture', name: 'app_voiture')]
+    public function show(VoitureRepository $repository): Response
+    {
+        return $this->render('voiture/index.html.twig', [
+            'voitures' => $repository->findAll(),
+        ]);
+    }
+
+    #[Route('/voiture/add', name: 'add_voiture')]
+    public function Ajouter(Request $request, EntityManagerInterface $em): Response
+    {
+        $voiture = new Voiture();
+
+        $form = $this->createForm(VoitureType::class, $voiture);
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+
+            $em->persist($voiture);
+            $em->flush();
+
+            $this->addFlash('success', 'Voiture ajoutée avec succès.');
+
+            return $this->redirectToRoute('app_voiture');
+        }
+
+        return $this->render('voiture/add.html.twig', [
+            'form' => $form->createView(),
+        ]);
+    }
+
+
+    #[Route('/voiture/edit/{id}', name: 'edit_voiture')]
+public function editAll(Voiture $voiture, Request $request, EntityManagerInterface $em): Response
+{
+    $form = $this->createForm(VoitureType::class, $voiture);
+
+    $form->handleRequest($request);
+
+    if ($form->isSubmitted() && $form->isValid()) {
+
+        $em->flush();
+
+        $this->addFlash('success', 'Voiture modifiée avec succès.');
+
+        return $this->redirectToRoute('app_voiture');
+    }
+
+    return $this->render('voiture/edit.html.twig', [
+        'form' => $form->createView(),
+    ]);
+}
+}

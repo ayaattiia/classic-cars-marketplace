@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des marques{% endblock %}
+
+{% block body %}
+
+    <h1>Liste des marques</h1>
+
+    <a href="{{ path('add_marque') }}" class="btn btn-success mb-3">
+        + Ajouter une marque
+    </a>
+
+<table class="table table-bordered table-striped table-hover">
+<thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Nom marque</th>
+                <th>Date de création</th>
+                <th>Pays d'origine</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for marque in marques %}
+                <tr>
+                    <td>{{ marque.id }}</td>
+                    <td>{{ marque.nomMarque }}</td>
+                    <td>{{ marque.createdAt|date('d/m/Y') }}</td>
+                    <td>{{ marque.paysOrigine }}</td>
+             <td>
+    <a href="{{ path('edit_marque', {'id': marque.id}) }}"
+       class="btn btn-warning">
+        Modifier
+    </a>
+
+    <form method="post"
+          action="{{ path('delete_marque', {'id': marque.id}) }}"
+          class="d-inline"
+          onsubmit="return confirm('Voulez-vous supprimer cette marque ?');">
+
+        <input type="hidden"
+               name="_token"
+               value="{{ csrf_token('delete' ~ marque.id) }}">
+
+        <button type="submit" class="btn btn-danger">
+            Supprimer
+        </button>
+
+    </form>
+</td>
+
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="5">Aucune marque</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+{% endblock %}
