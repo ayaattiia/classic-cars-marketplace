@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block body_class %}form-page{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/forms.css') }}">
+{% endblock %}
+
+{% block body %}
+
+    <div class="form-header">
+
+        <p class="subtitle">
+            Old Cars — Management
+        </p>
+
+        <h1>{{ block('title') }}</h1>
+
+        <p class="description">
+            Gérez votre patrimoine automobile.
+        </p>
+
+    </div>
+
+    <div class="oldcars-form">
+
+        {{ form_start(form) }}
+
+            {{ form_errors(form) }}
+
+            {{ form_widget(form) }}
+
+        {{ form_end(form) }}
+
+        <a href="{% block back_url %}{% endblock %}"
+           class="form-btn-back">
+            &larr; Retour
+        </a>
+
+    </div>
+
+{% endblock %}

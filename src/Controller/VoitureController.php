@@ -67,17 +67,23 @@ public function editAll(Voiture $voiture, Request $request, EntityManagerInterfa
     ]);
 }
 
-
-
-
 #[Route('/voiture/delete/{id}', name: 'delete_voiture', methods: ['POST'])]
 public function delete(
-    Voiture $voiture,
+    int $id,
+    VoitureRepository $repository,
     Request $request,
     EntityManagerInterface $em
 ): Response
 {
     $this->denyAccessUnlessGranted('ROLE_ADMIN');
+
+    $voiture = $repository->find($id);
+
+    if (!$voiture) {
+        $this->addFlash('danger', 'Cette voiture n existe plus.');
+
+        return $this->redirectToRoute('app_voiture');
+    }
 
     if ($this->isCsrfTokenValid(
         'delete'.$voiture->getId(),
@@ -87,6 +93,8 @@ public function delete(
         $em->flush();
 
         $this->addFlash('success', 'Voiture supprimée avec succès.');
+    } else {
+        $this->addFlash('danger', 'Requête de suppression invalide.');
     }
 
     return $this->redirectToRoute('app_voiture');

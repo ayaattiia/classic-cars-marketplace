@@ -1,17 +1,5 @@
-{% extends 'base.html.twig' %}
+{% extends 'shared/form.html.twig' %}
 
 {% block title %}Ajouter une marque{% endblock %}
 
-{% block body %}
-
-    <h1>Ajouter une marque</h1>
-
-    {{ form_start(form) }}
-
-        {{ form_widget(form) }}
-
-    {{ form_end(form) }}
-
-    <a href="{{ path('app_marque') }}">Retour</a>
-
-{% endblock %}
+{% block back_url %}{{ path('app_marque') }}{% endblock %}
