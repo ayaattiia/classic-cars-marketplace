@@ -1,62 +1,139 @@
+
 {% extends 'base.html.twig' %}
 
-{% block title %}Liste des marques{% endblock %}
+{% block title %}Les marques | Old Cars{% endblock %}
+
+{% block body_class %}collection-page{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/collection.css') }}">
+{% endblock %}
 
 {% block body %}
 
-    <h1>Liste des marques</h1>
+    <div class="collection-header">
 
-    <a href="{{ path('add_marque') }}" class="btn btn-success mb-3">
-        + Ajouter une marque
-    </a>
+        <p class="subtitle">
+            Automotive heritage
+        </p>
 
-<table class="table table-bordered table-striped table-hover">
-<thead class="table-dark">
-            <tr>
-                <th>ID</th>
-                <th>Nom marque</th>
-                <th>Date de création</th>
-                <th>Pays d'origine</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
+        <h1>Iconic brands.</h1>
 
-        <tbody>
-            {% for marque in marques %}
+        <p class="description">
+            Découvrez les marques qui ont façonné
+            l'histoire de l'automobile.
+        </p>
+
+    </div>
+
+    {% if is_granted('ROLE_ADMIN') %}
+
+        <div class="d-flex justify-content-end mb-4">
+
+            <a href="{{ path('add_marque') }}"
+               class="collection-btn-add">
+                + Ajouter une marque
+            </a>
+
+        </div>
+
+    {% endif %}
+
+    <div class="brands-table-container mb-5">
+
+        <table class="brands-table">
+
+            <thead>
+
                 <tr>
-                    <td>{{ marque.id }}</td>
-                    <td>{{ marque.nomMarque }}</td>
-                    <td>{{ marque.createdAt|date('d/m/Y') }}</td>
-                    <td>{{ marque.paysOrigine }}</td>
-             <td>
-    <a href="{{ path('edit_marque', {'id': marque.id}) }}"
-       class="btn btn-warning">
-        Modifier
-    </a>
 
-    <form method="post"
-          action="{{ path('delete_marque', {'id': marque.id}) }}"
-          class="d-inline"
-          onsubmit="return confirm('Voulez-vous supprimer cette marque ?');">
+                    <th>ID</th>
+                    <th>Nom marque</th>
+                    <th>Date de création</th>
+                    <th>Pays d'origine</th>
 
-        <input type="hidden"
-               name="_token"
-               value="{{ csrf_token('delete' ~ marque.id) }}">
-
-        <button type="submit" class="btn btn-danger">
-            Supprimer
-        </button>
-
-    </form>
-</td>
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <th>Actions</th>
+                    {% endif %}
 
                 </tr>
-            {% else %}
-                <tr>
-                    <td colspan="5">Aucune marque</td>
-                </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+
+            </thead>
+
+            <tbody>
+
+                {% for marque in marques %}
+
+                    <tr>
+
+                        <td class="brand-id">
+                            #{{ marque.id }}
+                        </td>
+
+                        <td class="brand-name">
+                            {{ marque.nomMarque }}
+                        </td>
+
+                        <td>
+                            {{ marque.createdAt|date('d/m/Y') }}
+                        </td>
+
+                        <td>
+                            {{ marque.paysOrigine }}
+                        </td>
+
+                        {% if is_granted('ROLE_ADMIN') %}
+
+                            <td>
+
+                                <div class="brand-actions">
+
+                                    <a href="{{ path('edit_marque', {'id': marque.id}) }}"
+                                       class="collection-btn-edit">
+                                        Modifier
+                                    </a>
+
+                                    <form method="post"
+                                          action="{{ path('delete_marque', {'id': marque.id}) }}"
+                                          onsubmit="return confirm('Voulez-vous supprimer cette marque ?');">
+
+                                        <input type="hidden"
+                                               name="_token"
+                                               value="{{ csrf_token('delete' ~ marque.id) }}">
+
+                                        <button type="submit"
+                                                class="collection-btn-delete">
+                                            Supprimer
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </td>
+
+                        {% endif %}
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+
+                        <td colspan="{{ is_granted('ROLE_ADMIN') ? 5 : 4 }}"
+                            class="empty-message">
+                            Aucune marque disponible.
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
 
 {% endblock %}

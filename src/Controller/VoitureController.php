@@ -66,4 +66,29 @@ public function editAll(Voiture $voiture, Request $request, EntityManagerInterfa
         'form' => $form->createView(),
     ]);
 }
+
+
+
+
+#[Route('/voiture/delete/{id}', name: 'delete_voiture', methods: ['POST'])]
+public function delete(
+    Voiture $voiture,
+    Request $request,
+    EntityManagerInterface $em
+): Response
+{
+    $this->denyAccessUnlessGranted('ROLE_ADMIN');
+
+    if ($this->isCsrfTokenValid(
+        'delete'.$voiture->getId(),
+        $request->request->get('_token')
+    )) {
+        $em->remove($voiture);
+        $em->flush();
+
+        $this->addFlash('success', 'Voiture supprimée avec succès.');
+    }
+
+    return $this->redirectToRoute('app_voiture');
+}
 }

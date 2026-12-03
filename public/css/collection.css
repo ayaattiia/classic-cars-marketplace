@@ -1,0 +1,360 @@
+
+/* =========================
+   GLOBAL DESIGN
+========================= */
+
+body.collection-page {
+    background: linear-gradient(180deg, #090909, #171717);
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.collection-header {
+    text-align: center;
+    padding: 35px 0 45px;
+}
+
+.collection-header .subtitle {
+    color: #d71920;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.collection-header h1 {
+    color: #ffffff;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 300;
+    margin: 20px 0;
+}
+
+.collection-header .description {
+    color: #999999;
+    font-size: 15px;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.collection-btn-add,
+.collection-btn-edit,
+.collection-btn-delete {
+    display: inline-block;
+    padding: 12px 24px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-decoration: none;
+    border-radius: 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.collection-btn-add {
+    background: #bd101b;
+    color: white;
+    border: 1px solid #bd101b;
+}
+
+.collection-btn-add:hover {
+    background: #e31926;
+    border-color: #e31926;
+    color: white;
+    box-shadow: 0 0 20px rgba(215, 25, 32, 0.25);
+}
+
+.collection-btn-edit {
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid #666666;
+}
+
+.collection-btn-edit:hover {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: #111111;
+}
+
+.collection-btn-delete {
+    background: transparent;
+    color: #ed3440;
+    border: 1px solid #bd101b;
+}
+
+.collection-btn-delete:hover {
+    background: #bd101b;
+    color: #ffffff;
+}
+
+/* =========================
+   CAR CARDS
+========================= */
+
+.car-card {
+    background: #191919;
+    border: 1px solid #303030;
+    border-radius: 4px;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.car-card:hover {
+    transform: translateY(-7px);
+    border-color: #bd101b;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+}
+
+.car-image-container {
+    height: 240px;
+    overflow: hidden;
+    position: relative;
+    background: #111111;
+}
+
+.car-image-container img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.car-card:hover img {
+    transform: scale(1.08);
+}
+
+.image-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #777777;
+    font-size: 13px;
+}
+
+.car-content {
+    padding: 25px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.car-brand {
+    color: #e02731;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.car-name {
+    color: #ffffff;
+    font-size: 27px;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.car-card hr {
+    border-color: #555555;
+    margin: 0 0 20px;
+}
+
+.power-label {
+    color: #999999;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.car-power {
+    color: #ffffff;
+    font-size: 34px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.car-power span {
+    font-size: 14px;
+    color: #999999;
+    font-weight: normal;
+}
+
+.car-description {
+    color: #aaaaaa;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.car-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 15px;
+}
+
+.car-actions a {
+    flex: 1;
+    text-align: center;
+}
+
+/* =========================
+   MARQUES TABLE
+========================= */
+
+.brands-table-container {
+    background: #191919;
+    border: 1px solid #303030;
+    overflow-x: auto;
+}
+
+.brands-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #ffffff;
+}
+
+.brands-table thead {
+    background: #101010;
+    border-bottom: 2px solid #bd101b;
+}
+
+.brands-table th {
+    padding: 22px;
+    color: #aaaaaa;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 500;
+}
+
+.brands-table td {
+    padding: 22px;
+    border-bottom: 1px solid #303030;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.brands-table tbody tr {
+    transition: background 0.3s ease;
+}
+
+.brands-table tbody tr:hover {
+    background: #242424;
+}
+
+.brand-name {
+    color: #ffffff;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.brand-id {
+    color: #777777;
+}
+
+.brand-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* =========================
+   EMPTY MESSAGE
+========================= */
+
+.empty-message {
+    padding: 50px 20px;
+    text-align: center;
+    color: #888888;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+
+    .collection-header {
+        padding: 20px 0 30px;
+    }
+
+    .car-image-container {
+        height: 210px;
+    }
+
+    .car-name {
+        font-size: 23px;
+    }
+
+    .brands-table th,
+    .brands-table td {
+        padding: 15px;
+    }
+    .car-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 15px;
+}
+
+.car-actions a,
+.car-actions form {
+    flex: 1;
+    min-width: 0;
+}
+
+.car-actions a,
+.car-actions button {
+    width: 100%;
+    padding: 12px 8px;
+    text-align: center;
+    font-size: 13px;
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .car-card,
+    .car-image-container img,
+    .collection-btn-add,
+    .collection-btn-edit,
+    .collection-btn-delete {
+        transition: none;
+    }
+
+    .car-card:hover,
+    .car-card:hover img {
+        transform: none;
+    }
+    .car-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 15px;
+}
+
+.car-actions a,
+.car-actions form {
+    flex: 1;
+    min-width: 0;
+}
+
+.car-actions a,
+.car-actions button {
+    width: 100%;
+    padding: 12px 8px;
+    text-align: center;
+    font-size: 13px;
+}
+}

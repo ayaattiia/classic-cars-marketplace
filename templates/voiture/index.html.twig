@@ -1,51 +1,116 @@
+
 {% extends 'base.html.twig' %}
 
-{% block title %}Liste des voitures{% endblock %}
+{% block title %}Collection | Old Cars{% endblock %}
+
+{% block body_class %}collection-page{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/collection.css') }}">
+{% endblock %}
 
 {% block body %}
 
-    <h1>Liste des voitures</h1>
+    <div class="collection-header">
 
-    <a href="{{ path('add_voiture') }}"
-       class="btn btn-success mb-4">
-        + Ajouter une voiture
-    </a>
+        <p class="subtitle">
+            The timeless collection
+        </p>
 
-    <div class="row">
+        <h1>Explore the legends.</h1>
+
+        <p class="description">
+            Découvrez les automobiles qui ont marqué l'histoire.
+        </p>
+
+    </div>
+
+    {% if is_granted('ROLE_ADMIN') %}
+
+        <div class="d-flex justify-content-end mb-4">
+
+            <a href="{{ path('add_voiture') }}"
+               class="collection-btn-add">
+                + Ajouter une voiture
+            </a>
+
+        </div>
+
+    {% endif %}
+
+    <div class="row g-4 pb-5">
 
         {% for voiture in voitures %}
 
-            <div class="col-md-4 mb-4">
+            <div class="col-lg-4 col-md-6">
 
-                <div class="card h-100 shadow">
+                <div class="car-card h-100">
 
-                    <img src="{{ voiture.image }}"
-                         class="card-img-top"
-                         style="height: 220px; object-fit: cover;"
-                         alt="{{ voiture.nomVoiture }}">
+                    <div class="car-image-container">
 
-                    <div class="card-body">
+                        <div class="image-placeholder">
+                            Image indisponible
+                        </div>
 
-                        <h4 class="card-title">
-                            {{ voiture.nomVoiture }}
-                        </h4>
+                        <img src="{{ voiture.image }}"
+                             alt="{{ voiture.nomVoiture }}"
+                             loading="lazy"
+                             onerror="this.style.display='none'">
 
-                        <p>
-                            <strong>Marque :</strong>
+                    </div>
+
+                    <div class="car-content">
+
+                        <p class="car-brand">
                             {{ voiture.marque.nomMarque }}
                         </p>
 
-                        <p>
-                            <strong>Puissance :</strong>
-                            {{ voiture.puissance }} ch
-                        </p>
+                        <h2 class="car-name">
+                            {{ voiture.nomVoiture }}
+                        </h2>
 
-                        <p>
+                        <hr>
+
+                        <div class="power-label">
+                            Puissance
+                        </div>
+
+                        <div class="car-power">
+                            {{ voiture.puissance }}
+                            <span>ch</span>
+                        </div>
+
+                        <p class="car-description">
                             {{ voiture.caracteristique }}
                         </p>
-                        <a href="{{ path('edit_voiture', {'id': voiture.id}) }}" class="btn btn-warning">
-                            Modifier
-                        </a>
+
+                       {% if is_granted('ROLE_ADMIN') %}
+
+    <div class="car-actions">
+
+        <a href="{{ path('edit_voiture', {'id': voiture.id}) }}"
+           class="collection-btn-edit">
+            Modifier &rarr;
+        </a>
+
+        <form method="post"
+              action="{{ path('delete_voiture', {'id': voiture.id}) }}"
+              onsubmit="return confirm('Voulez-vous vraiment supprimer cette voiture ?');">
+
+            <input type="hidden"
+                   name="_token"
+                   value="{{ csrf_token('delete' ~ voiture.id) }}">
+
+            <button type="submit" class="collection-btn-delete">
+                Supprimer
+            </button>
+
+        </form>
+
+    </div>
+
+{% endif %}
 
                     </div>
 
@@ -55,7 +120,9 @@
 
         {% else %}
 
-            <p>Aucune voiture disponible.</p>
+            <div class="empty-message">
+                Aucune voiture disponible dans la collection.
+            </div>
 
         {% endfor %}
 
