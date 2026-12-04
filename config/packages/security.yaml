@@ -48,6 +48,12 @@ security:
         - { path: '^/(marque|voiture)/(add|edit|delete)(/|$)', roles: ROLE_ADMIN }
         - { path: '^/marque(/|$)', roles: ROLE_USER }
         - { path: '^/voiture(/|$)', roles: ROLE_USER }
+        - { path: '^/admin(/|$)', roles: ROLE_ADMIN }
+        - { path: '^/recherche$', roles: ROLE_USER }
+
+
+
+
 when@test:
     security:
         password_hashers:

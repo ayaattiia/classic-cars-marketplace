@@ -1,0 +1,154 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard | Old Cars{% endblock %}
+
+{% block body_class %}dashboard-page{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+
+    <link rel="stylesheet"
+          href="{{ asset('css/dashboard.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+{% endblock %}
+
+{% block body %}
+
+    <div class="dashboard-header">
+
+        <p class="subtitle">ADMINISTRATION</p>
+
+        <h1>Dashboard.</h1>
+
+        <p>Pilotez votre patrimoine automobile.</p>
+
+    </div>
+
+    {# STATISTIQUES #}
+
+    <div class="row g-4 mb-5">
+
+        <div class="col-md-4">
+
+            <div class="stat-card">
+
+                <i class="bi bi-car-front"></i>
+
+                <h2>{{ nbVoitures }}</h2>
+
+                <p>Voitures enregistrées</p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="stat-card">
+
+                <i class="bi bi-buildings"></i>
+
+                <h2>{{ nbMarques }}</h2>
+
+                <p>Marques automobiles</p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="stat-card">
+
+                <i class="bi bi-people"></i>
+
+                <h2>{{ nbUsers }}</h2>
+
+                <p>Utilisateurs inscrits</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {# GRAPHIQUE #}
+
+    <div class="dashboard-panel">
+
+        <h3>Voitures par marque</h3>
+
+        {% for stat in statistiques %}
+
+            {% set pourcentage = nbVoitures > 0
+                ? (stat.nombre / nbVoitures) * 100
+                : 0 %}
+
+            <div class="chart-row">
+
+                <div class="chart-label">
+
+                    <span>{{ stat.nom }}</span>
+
+                    <span>{{ stat.nombre }} voiture(s)</span>
+
+                </div>
+
+                <div class="chart-track">
+
+                    <div class="chart-fill"
+                         style="width: {{ pourcentage }}%;">
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% else %}
+
+            <p>Aucune marque disponible.</p>
+
+        {% endfor %}
+
+    </div>
+
+    {# DERNIÈRES VOITURES #}
+
+    <div class="dashboard-panel">
+
+        <h3>Dernières voitures ajoutées</h3>
+
+        {% for voiture in dernieresVoitures %}
+
+            <div class="latest-car">
+
+                <img src="{{ voiture.image }}"
+                     alt="{{ voiture.nomVoiture }}"
+                     onerror="this.style.visibility='hidden'">
+
+                <div class="latest-car-info">
+
+                    <h4>{{ voiture.nomVoiture }}</h4>
+
+                    <p>{{ voiture.marque.nomMarque }}</p>
+
+                </div>
+
+                <span class="power">
+                    {{ voiture.puissance }} ch
+                </span>
+
+            </div>
+
+        {% else %}
+
+            <p>Aucune voiture disponible.</p>
+
+        {% endfor %}
+
+    </div>
+
+{% endblock %}

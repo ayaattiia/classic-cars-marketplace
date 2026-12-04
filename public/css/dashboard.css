@@ -1,0 +1,167 @@
+/* GLOBAL */
+
+body.dashboard-page {
+    background: linear-gradient(180deg, #090909, #171717);
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+}
+
+/* HEADER */
+
+.dashboard-header {
+    margin-bottom: 40px;
+}
+
+.dashboard-header .subtitle {
+    color: #d71920;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+.dashboard-header h1 {
+    color: #ffffff;
+    font-size: 48px;
+    font-weight: 300;
+    text-align: left;
+    margin: 15px 0;
+}
+
+.dashboard-header p {
+    color: #999999;
+}
+
+/* STATISTICS CARDS */
+
+.stat-card {
+    background: #191919;
+    border: 1px solid #333333;
+    padding: 30px;
+    height: 100%;
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    border-color: #bd101b;
+    transform: translateY(-5px);
+}
+
+.stat-card i {
+    font-size: 30px;
+    color: #d71920;
+}
+
+.stat-card h2 {
+    font-size: 45px;
+    font-weight: bold;
+    margin: 20px 0 10px;
+}
+
+.stat-card p {
+    color: #aaaaaa;
+    margin: 0;
+}
+
+/* PANELS */
+
+.dashboard-panel {
+    background: #191919;
+    border: 1px solid #333333;
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+.dashboard-panel h3 {
+    color: #ffffff;
+    font-size: 21px;
+    margin-bottom: 30px;
+}
+
+/* GRAPH */
+
+.chart-row {
+    margin-bottom: 25px;
+}
+
+.chart-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    color: #cccccc;
+    font-size: 14px;
+}
+
+.chart-track {
+    height: 12px;
+    background: #303030;
+}
+
+.chart-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #790910, #d71920);
+}
+
+/* LATEST CARS */
+
+.latest-car {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 1px solid #333333;
+    padding: 15px 0;
+}
+
+.latest-car img {
+    width: 110px;
+    height: 75px;
+    object-fit: cover;
+}
+
+.latest-car-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.latest-car h4 {
+    color: #ffffff;
+    font-size: 17px;
+}
+
+.latest-car p {
+    color: #999999;
+    font-size: 13px;
+    margin: 0;
+}
+
+.latest-car .power {
+    color: #ffffff;
+    font-weight: bold;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .dashboard-header h1 {
+        font-size: 35px;
+    }
+
+    .dashboard-panel {
+        padding: 20px;
+    }
+
+    .latest-car img {
+        width: 75px;
+        height: 55px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stat-card {
+        transition: none;
+    }
+
+    .stat-card:hover {
+        transform: none;
+    }
+}

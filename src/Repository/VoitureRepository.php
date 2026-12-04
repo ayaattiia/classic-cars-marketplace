@@ -40,4 +40,83 @@ class VoitureRepository extends ServiceEntityRepository
 //            ->getOneOrNullResult()
 //        ;
 //    }
+
+
+
+
+
+public function rechercher(
+    string $recherche = '',
+    ?int $marque = null,
+    ?int $puissance = null,
+    string $tri = 'recent'
+): array
+{
+    $qb = $this->createQueryBuilder('v')
+        ->join('v.marque', 'm')
+        ->addSelect('m');
+
+
+
+    if ($recherche !== '') {
+
+        $qb->andWhere(
+            'LOWER(v.nomVoiture) LIKE LOWER(:recherche)
+            OR LOWER(m.nomMarque) LIKE LOWER(:recherche)'
+        )
+        ->setParameter('recherche', '%' . $recherche . '%');
+
+    }
+
+
+
+
+    if ($marque !== null) {
+
+        $qb->andWhere('m.id = :marque')
+           ->setParameter('marque', $marque);
+
+    }
+
+
+
+
+    if ($puissance !== null) {
+
+        $qb->andWhere('v.puissance >= :puissance')
+           ->setParameter('puissance', $puissance);
+
+    }
+
+
+
+    
+    switch ($tri) {
+
+        case 'puissance_asc':
+            $qb->orderBy('v.puissance', 'ASC');
+            break;
+
+        case 'puissance_desc':
+            $qb->orderBy('v.puissance', 'DESC');
+            break;
+
+        case 'nom':
+            $qb->orderBy('v.nomVoiture', 'ASC');
+            break;
+
+        default:
+            $qb->orderBy('v.id', 'DESC');
+            break;
+    }
+
+    return $qb->getQuery()->getResult();
+}
+
+
+
+
+
+
+
 }

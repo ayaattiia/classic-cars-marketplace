@@ -1,0 +1,133 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    {{ voiture.nomVoiture }} | Old Cars
+{% endblock %}
+
+{% block body_class %}detail-page{% endblock %}
+
+{% block stylesheets %}
+
+    {{ parent() }}
+
+    <link rel="stylesheet"
+          href="{{ asset('css/detail.css') }}">
+
+{% endblock %}
+
+{% block body %}
+
+    {# HERO SECTION #}
+
+    <section class="detail-hero">
+
+        <p class="detail-brand">
+            {{ voiture.marque.nomMarque }}
+        </p>
+
+        <h1>{{ voiture.nomVoiture }}</h1>
+
+        <p class="detail-subtitle">
+            Discover the legend.
+        </p>
+
+        <div class="detail-image-container">
+
+            <img src="{{ voiture.image }}"
+                 alt="{{ voiture.nomVoiture }}"
+                 class="detail-image"
+                 onerror="this.hidden=true; this.style.display='none'; this.nextElementSibling.classList.remove('d-none');">
+
+            <div class="detail-image-error d-none">
+                Image indisponible
+            </div>
+
+        </div>
+
+    </section>
+
+
+    {# TECHNICAL INFORMATION #}
+
+    <section class="detail-stats">
+
+        <div class="row">
+
+            <div class="col-12 col-md-4 detail-stat">
+
+                <h2>{{ voiture.puissance }} ch</h2>
+
+                <p>Puissance</p>
+
+            </div>
+
+            <div class="col-12 col-md-4 detail-stat">
+
+                <h2>{{ voiture.marque.nomMarque }}</h2>
+
+                <p>Constructeur</p>
+
+            </div>
+
+            <div class="col-12 col-md-4 detail-stat">
+
+                <h2>{{ voiture.marque.paysOrigine }}</h2>
+
+                <p>Pays d'origine</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    {# DESCRIPTION #}
+
+    <section class="detail-description">
+
+        <p class="detail-brand">
+            Automotive excellence
+        </p>
+
+        <h2>Une automobile d'exception.</h2>
+
+        <p class="description-text">{{ voiture.caracteristique }}</p>
+
+        <hr>
+
+        <p>
+            <strong>Constructeur fondé le :</strong>
+
+            {{ voiture.marque.createdAt|date('d/m/Y') }}
+        </p>
+
+    </section>
+
+
+    {# ACTIONS #}
+
+    <div class="detail-actions">
+
+        <a href="{{ path('app_voiture') }}"
+           class="detail-btn-outline">
+
+            &larr; Retour à la collection
+
+        </a>
+
+        {% if is_granted('ROLE_ADMIN') %}
+
+            <a href="{{ path('edit_voiture', {'id': voiture.id}) }}"
+               class="detail-btn">
+
+                Modifier la voiture
+
+            </a>
+
+        {% endif %}
+
+    </div>
+
+{% endblock %}

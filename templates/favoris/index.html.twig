@@ -1,0 +1,141 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}My Dream Garage | Old Cars{% endblock %}
+
+{% block body_class %}collection-page{% endblock %}
+
+{% block stylesheets %}
+
+    {{ parent() }}
+
+    <link rel="stylesheet"
+          href="{{ asset('css/collection.css') }}">
+
+{% endblock %}
+
+{% block body %}
+
+    <div class="collection-header">
+
+        <p class="subtitle">
+            Your automotive passion
+        </p>
+
+        <h1>My Dream Garage.</h1>
+
+        <p class="description">
+            Retrouvez toutes vos automobiles préférées.
+        </p>
+
+    </div>
+
+    <div class="search-results">
+
+        <span>{{ voitures|length }}</span>
+        voiture(s) dans votre garage personnel
+
+    </div>
+
+    <div class="row g-4 pb-5">
+
+        {% for voiture in voitures %}
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="car-card h-100">
+
+                    <div class="car-image-container">
+
+                        <div class="image-placeholder">
+                            Image indisponible
+                        </div>
+
+                        <img src="{{ voiture.image }}"
+                             alt="{{ voiture.nomVoiture }}"
+                             loading="lazy"
+                             onerror="this.style.display='none'">
+
+                    </div>
+
+                    <div class="car-content">
+
+                        <p class="car-brand">
+                            {{ voiture.marque.nomMarque }}
+                        </p>
+
+                        <h2 class="car-name">
+                            {{ voiture.nomVoiture }}
+                        </h2>
+
+                        <hr>
+
+                        <div class="power-label">
+                            Puissance
+                        </div>
+
+                        <div class="car-power">
+
+                            {{ voiture.puissance }}
+
+                            <span>ch</span>
+
+                        </div>
+
+                        <p class="car-description">
+                            {{ voiture.caracteristique }}
+                        </p>
+
+                        {% include 'shared/favorite_button.html.twig' with {
+                            'voiture': voiture,
+                            'retour': 'favoris'
+                        } %}
+
+                        <div class="car-actions">
+
+                            <a href="{{ path('app_detail', {'id': voiture.id}) }}"
+                               class="collection-btn-add">
+
+                                Découvrir &rarr;
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% else %}
+
+            <div class="col-12">
+
+                <div class="empty-garage">
+
+                    <div class="garage-heart">♡</div>
+
+                    <h2>Votre garage est vide.</h2>
+
+                    <p>
+                        Ajoutez vos voitures préférées
+                        pour créer votre collection personnelle.
+                    </p>
+
+                    <a href="{{ path('app_voiture') }}"
+                       class="collection-btn-add">
+
+                        Explorer la collection &rarr;
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+   
+{% endblock %}

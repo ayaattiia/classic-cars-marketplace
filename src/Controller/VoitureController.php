@@ -10,16 +10,27 @@ use Symfony\Component\HttpFoundation\Request;
 use Doctrine\ORM\EntityManagerInterface;
 use App\Entity\Voiture;
 use App\Form\VoitureType;
+use App\Repository\MarqueRepository;
 
 final class VoitureController extends AbstractController
 {
-    #[Route('/voiture', name: 'app_voiture')]
-    public function show(VoitureRepository $repository): Response
-    {
-        return $this->render('voiture/index.html.twig', [
-            'voitures' => $repository->findAll(),
-        ]);
-    }
+#[Route('/voiture', name: 'app_voiture')]
+public function show(
+    VoitureRepository $repository,
+    MarqueRepository $marqueRepository
+): Response
+{
+    $this->denyAccessUnlessGranted('ROLE_USER');
+
+    return $this->render('voiture/index.html.twig', [
+        'voitures' => $repository->findBy([], ['id' => 'DESC']),
+        'marques' => $marqueRepository->findAll(),
+        'recherche' => '',
+        'marqueSelectionnee' => 0,
+        'puissanceMin' => 0,
+        'tri' => 'recent',
+    ]);
+}
 
     #[Route('/voiture/add', name: 'add_voiture')]
     public function Ajouter(Request $request, EntityManagerInterface $em): Response

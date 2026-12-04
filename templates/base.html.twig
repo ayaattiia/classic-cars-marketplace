@@ -82,15 +82,49 @@
                     </a>
 
                     <a href="{{ path('app_voiture') }}"
-                       class="nav-link {{ route in ['app_voiture', 'add_voiture', 'edit_voiture'] ? 'active' : '' }}">
+                       class="nav-link {{ route in ['app_voiture', 'add_voiture', 'edit_voiture' , 'app_detail'] ? 'active' : '' }}">
                         Collection
                     </a>
 
                 {% else %}
 
-                    <a href="{{ path('app_home') }}#collection"
-                       class="nav-link">
-                        Collection
+                    <a href="{{ path('app_voiture') }}"
+                        class="nav-link {{ route in [
+                            'app_voiture',
+                            'add_voiture',
+                            'edit_voiture',
+                            'app_detail',
+                            'app_search'
+                        ] ? 'active' : '' }}">
+
+                            Collection
+
+                        </a>
+
+                {% endif %}
+
+{% if app.user %}
+
+    <a href="{{ path('app_favoris') }}"
+       class="nav-link {{ route == 'app_favoris' ? 'active' : '' }}">
+
+        ♡ Favoris
+
+        <span class="favorites-count">
+            {{ app.user.favoris|length }}
+        </span>
+
+    </a>
+
+{% endif %}
+
+                {% if is_granted('ROLE_ADMIN') %}
+
+                    <a href="{{ path('app_dashboard') }}"
+                    class="nav-link {{ route == 'app_dashboard' ? 'active' : '' }}">
+
+                        Dashboard
+
                     </a>
 
                 {% endif %}
