@@ -1,0 +1,8 @@
+{% extends 'shared/extension_page.html.twig' %}
+{% block title %}Mes réservations.{% endblock %}
+{% block eyebrow %}MY ACCOUNT{% endblock %}
+{% block content %}
+<div class="oc-panel"><div class="table-responsive"><table class="oc-table"><thead><tr><th>Voiture</th><th>Date (Tunis)</th><th>Type</th><th>Statut</th><th>Action</th></tr></thead><tbody>
+{% for res in reservations %}<tr><td>{{ res.nomVoiture }}{% if not res.voiture %} (indisponible){% endif %}</td><td>{{ res.dateVisite|date('d/m/Y H:i', false) }}</td><td>{{ res.type }}</td><td>{{ res.statut|replace({'_':' '}) }}</td><td>{% if res.statut in ['en_attente','acceptee'] %}<form method="post" action="{{ path('app_reservation_cancel', {id:res.id}) }}" onsubmit="return confirm('Annuler cette réservation ?');"><input type="hidden" name="_token" value="{{ csrf_token('annuler' ~ res.id) }}"><button class="oc-outline">Annuler</button></form>{% endif %}</td></tr>{% else %}<tr><td colspan="5">Aucune réservation.</td></tr>{% endfor %}
+</tbody></table></div><a class="oc-btn mt-3" href="{{ path('app_voiture') }}">Explorer la collection</a></div>
+{% endblock %}

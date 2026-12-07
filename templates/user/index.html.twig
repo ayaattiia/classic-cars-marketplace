@@ -1,0 +1,8 @@
+{% extends 'shared/extension_page.html.twig' %}
+{% block title %}Gestion des utilisateurs.{% endblock %}
+{% block eyebrow %}ADMINISTRATION{% endblock %}
+{% block content %}
+<div class="oc-panel"><p>{{ utilisateurs|length }} compte(s)</p><div class="table-responsive"><table class="oc-table"><thead><tr><th>ID</th><th>Email</th><th>Rôles</th><th>Action</th></tr></thead><tbody>
+{% for u in utilisateurs %}<tr><td>{{ u.id }}</td><td>{{ u.email }}</td><td>{{ u.roles|join(', ') }}</td><td>{% if u.id != app.user.id %}<form method="post" action="{{ path('app_user_role', {id:u.id}) }}" onsubmit="return confirm('Modifier les droits de ce compte ?');" class="oc-inline"><input type="hidden" name="_token" value="{{ csrf_token('role' ~ u.id) }}"><select name="role" class="form-select" aria-label="Rôle"><option value="ROLE_USER" {{ 'ROLE_ADMIN' not in u.roles ? 'selected' : '' }}>USER</option><option value="ROLE_ADMIN" {{ 'ROLE_ADMIN' in u.roles ? 'selected' : '' }}>ADMIN</option></select><button class="oc-outline">Enregistrer</button></form>{% else %}Votre compte{% endif %}</td></tr>{% else %}<tr><td colspan="4">Aucun utilisateur.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

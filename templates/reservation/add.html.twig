@@ -1,0 +1,12 @@
+{% extends 'shared/extension_page.html.twig' %}
+{% block title %}Réserver une visite ou un essai.{% endblock %}
+{% block eyebrow %}RESERVATIONS{% endblock %}
+{% block content %}
+<form class="oc-panel oc-narrow" method="post" action="{{ path('app_reservation_add', {id:voiture.id}) }}">
+    <p class="oc-kicker">{{ voiture.marque.nomMarque }}</p><h2>{{ voiture.nomVoiture }}</h2>
+    <input type="hidden" name="_token" value="{{ csrf_token('reservation' ~ voiture.id) }}">
+    <label for="type">Type de réservation</label><select class="form-select" id="type" name="type"><option value="visite">Visite</option><option value="essai">Essai</option></select>
+    <label for="date">Date et heure (heure de Tunis)</label><input class="form-control" type="datetime-local" id="date" name="date" required>
+    <p class="mt-3">La demande sera soumise à validation par un administrateur.</p><button class="oc-btn">Envoyer la demande</button> <a class="oc-outline" href="{{ path('app_detail', {id:voiture.id}) }}">Retour</a>
+</form>
+{% endblock %}

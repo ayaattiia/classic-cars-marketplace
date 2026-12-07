@@ -1,210 +1,70 @@
 <!DOCTYPE html>
 <html lang="fr">
-    <head>
-        <meta charset="UTF-8">
-
-        <meta name="viewport"
-              content="width=device-width, initial-scale=1">
-
-        <title>
-            {% block title %}Old Cars{% endblock %}
-        </title>
-
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-              rel="stylesheet">
-
-        <style>
-            body {
-                background-color: #f5efe4;
-                font-family: Georgia, serif;
-            }
-
-            .navbar {
-                background-color: #28221d;
-            }
-
-            h1 {
-                color: #795548;
-                text-align: center;
-                margin-bottom: 30px;
-            }
-
-            .navbar-brand {
-                color: #dfc49b;
-                font-weight: bold;
-                font-size: 25px;
-            }
-        </style>
-
-        {% block stylesheets %}{% endblock %}
-
-<link rel="stylesheet" href="{{ asset('css/navbar.css') }}">
-    </head>
-
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Old Cars{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>body{background:#f5efe4;font-family:Georgia,serif} h1{color:#795548;text-align:center;margin-bottom:30px}</style>
+    {% block stylesheets %}{% endblock %}
+    <link rel="stylesheet" href="{{ asset('css/navbar.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/final.css') }}">
+</head>
 <body class="{% block body_class %}{% endblock %}">
 {% set route = app.request.attributes.get('_route') %}
-
 <nav class="navbar navbar-expand-lg navbar-dark oldcars-nav">
-
-    <div class="container-fluid px-lg-5">
-
-        <a class="navbar-brand oldcars-logo"
-           href="{{ path('app_home') }}">
-            OLD<span>CARS</span>
-        </a>
-
-        <button class="navbar-toggler"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#oldcarsMenu"
-                aria-controls="oldcarsMenu"
-                aria-expanded="false"
-                aria-label="Navigation">
-
-            <span class="navbar-toggler-icon"></span>
-
-        </button>
-
+    <div class="container-fluid px-lg-4">
+        <a class="navbar-brand oldcars-logo" href="{{ path('app_home') }}">OLD<span>CARS</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#oldcarsMenu" aria-controls="oldcarsMenu" aria-expanded="false" aria-label="Navigation"><span class="navbar-toggler-icon"></span></button>
         <div class="collapse navbar-collapse" id="oldcarsMenu">
-
             <div class="navbar-nav mx-auto">
-
-                <a href="{{ path('app_home') }}"
-                   class="nav-link {{ route == 'app_home' ? 'active' : '' }}">
-                    Accueil
-                </a>
-
-                {% if app.user %}
-
-                    <a href="{{ path('app_marque') }}"
-                       class="nav-link {{ route in ['app_marque', 'add_marque', 'edit_marque'] ? 'active' : '' }}">
-                        Marques
-                    </a>
-
-                    <a href="{{ path('app_voiture') }}"
-                       class="nav-link {{ route in ['app_voiture', 'add_voiture', 'edit_voiture' , 'app_detail'] ? 'active' : '' }}">
-                        Collection
-                    </a>
-
+                <a href="{{ path('app_home') }}" class="nav-link {{ route == 'app_home' ? 'active' : '' }}">Accueil</a>
+                {% if is_granted('ROLE_USER') %}
+                    <a href="{{ path('app_marque') }}" class="nav-link {{ route in ['app_marque','add_marque','edit_marque'] ? 'active' : '' }}">Marques</a>
+                    <a href="{{ path('app_voiture') }}" class="nav-link {{ route in ['app_voiture','add_voiture','edit_voiture','app_detail','app_search'] ? 'active' : '' }}">Collection</a>
+                    <a href="{{ path('app_favoris') }}" class="nav-link {{ route == 'app_favoris' ? 'active' : '' }}">♡ Favoris <span class="favorites-count">{{ app.user.favoris|length }}</span></a>
+                    <a href="{{ path('app_comparaison') }}" class="nav-link {{ route == 'app_comparaison' ? 'active' : '' }}">Comparaison</a>
                 {% else %}
-
-                    <a href="{{ path('app_voiture') }}"
-                        class="nav-link {{ route in [
-                            'app_voiture',
-                            'add_voiture',
-                            'edit_voiture',
-                            'app_detail',
-                            'app_search'
-                        ] ? 'active' : '' }}">
-
-                            Collection
-
-                        </a>
-
+                    <a href="{{ path('app_home') }}#collection" class="nav-link">Collection</a>
                 {% endif %}
-
-{% if app.user %}
-
-    <a href="{{ path('app_favoris') }}"
-       class="nav-link {{ route == 'app_favoris' ? 'active' : '' }}">
-
-        ♡ Favoris
-
-        <span class="favorites-count">
-            {{ app.user.favoris|length }}
-        </span>
-
-    </a>
-
-{% endif %}
-
-                {% if is_granted('ROLE_ADMIN') %}
-
-                    <a href="{{ path('app_dashboard') }}"
-                    class="nav-link {{ route == 'app_dashboard' ? 'active' : '' }}">
-
-                        Dashboard
-
-                    </a>
-
-                {% endif %}
-
+                <a href="{{ path('app_contact') }}" class="nav-link {{ route == 'app_contact' ? 'active' : '' }}">Contact</a>
             </div>
-
             <div class="nav-account">
-
                 {% if app.user %}
-
-                    <span class="account-role">
-
-                        {% if is_granted('ROLE_ADMIN') %}
-                            ADMIN
-                        {% else %}
-                            USER
-                        {% endif %}
-
-                    </span>
-
-                    <form method="post"
-                          action="{{ path('app_logout') }}">
-
-                        <input type="hidden"
-                               name="_csrf_token"
-                               value="{{ csrf_token('logout') }}">
-
-                        <button type="submit" class="nav-btn">
-                            Déconnexion
-                        </button>
-
-                    </form>
-
+                    <div class="dropdown">
+                        <button type="button" class="nav-btn dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">{{ is_granted('ROLE_ADMIN') ? 'ADMIN' : 'Mon compte' }}</button>
+                        <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark">
+                            <li><a class="dropdown-item" href="{{ path('app_profile') }}">Mon profil</a></li>
+                            <li><a class="dropdown-item" href="{{ path('app_reservations') }}">Mes réservations</a></li>
+                            {% if is_granted('ROLE_ADMIN') %}
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="{{ path('app_dashboard') }}">Dashboard</a></li>
+                                <li><a class="dropdown-item" href="{{ path('app_users') }}">Utilisateurs</a></li>
+                                <li><a class="dropdown-item" href="{{ path('app_admin_reservations') }}">Demandes de réservation</a></li>
+                                <li><a class="dropdown-item" href="{{ path('app_admin_messages') }}">Messages reçus</a></li>
+                                <li><a class="dropdown-item" href="{{ path('app_historique') }}">Historique</a></li>
+                            {% endif %}
+                            <li><hr class="dropdown-divider"></li>
+                            <li><form method="post" action="{{ path('app_logout') }}"><input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}"><button type="submit" class="dropdown-item text-danger">Déconnexion</button></form></li>
+                        </ul>
+                    </div>
                 {% else %}
-
-                    <a href="{{ path('app_register') }}"
-                       class="register-link">
-                        Inscription
-                    </a>
-
-                    <a href="{{ path('app_login') }}"
-                       class="nav-btn">
-                        Connexion
-                    </a>
-
+                    <a href="{{ path('app_register') }}" class="register-link">Inscription</a>
+                    <a href="{{ path('app_login') }}" class="nav-btn">Connexion</a>
                 {% endif %}
-
             </div>
-
         </div>
-
     </div>
-
 </nav>
-
 <div class="{% block main_class %}container mt-5{% endblock %}">
-
-    {% for type, messages in app.flashes %}
-        {% for message in messages %}
-
-            <div class="alert alert-{{ type }} alert-dismissible fade show" role="alert">
-
-                {{ message }}
-
-                <button type="button"
-                        class="btn-close"
-                        data-bs-dismiss="alert">
-                </button>
-
-            </div>
-
-        {% endfor %}
-    {% endfor %}
-
+    {% for type,messages in app.flashes %}{% for message in messages %}
+        <div class="alert alert-{{ type }} alert-dismissible fade show" role="alert">{{ message }}<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button></div>
+    {% endfor %}{% endfor %}
     {% block body %}{% endblock %}
-
 </div>
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-        {% block javascripts %}{% endblock %}
-
-    </body>
-</html>
+{% if route != 'app_home' %}
+<footer class="oc-final-footer"><strong>OLD<span>CARS</span></strong><p>Driven by passion. Inspired by history.</p><a href="{{ path('app_contact') }}">Contact</a><small>© {{ 'now'|date('Y') }} Old Cars — Tous droits réservés.</small></footer>
+{% endif %}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+{% block javascripts %}{% endblock %}
+</body></html>

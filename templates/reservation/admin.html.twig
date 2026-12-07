@@ -1,0 +1,8 @@
+{% extends 'shared/extension_page.html.twig' %}
+{% block title %}Gestion des réservations.{% endblock %}
+{% block eyebrow %}ADMINISTRATION{% endblock %}
+{% block content %}
+<div class="oc-panel"><div class="table-responsive"><table class="oc-table"><thead><tr><th>Utilisateur</th><th>Voiture</th><th>Date (Tunis)</th><th>Type</th><th>Statut</th><th>Action</th></tr></thead><tbody>
+{% for res in reservations %}<tr><td>{{ res.user.email }}</td><td>{{ res.nomVoiture }}{% if not res.voiture %} (indisponible){% endif %}</td><td>{{ res.dateVisite|date('d/m/Y H:i', false) }}</td><td>{{ res.type }}</td><td>{{ res.statut|replace({'_':' '}) }}</td><td>{% if res.statut == 'en_attente' %}<form method="post" action="{{ path('app_reservation_statut', {id:res.id}) }}" class="oc-inline"><input type="hidden" name="_token" value="{{ csrf_token('reservation_statut' ~ res.id) }}">{% if res.voiture %}<button class="oc-btn" name="statut" value="acceptee">Accepter</button>{% endif %}<button class="oc-outline" name="statut" value="refusee">Refuser</button></form>{% endif %}</td></tr>{% else %}<tr><td colspan="6">Aucune demande.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

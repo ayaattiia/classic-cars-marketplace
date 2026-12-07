@@ -1,0 +1,27 @@
+body.extension-page { background:linear-gradient(180deg,#090909,#171717);color:#eee;font-family:Arial,Helvetica,sans-serif;min-height:100vh; }
+.oc-heading { text-align:center;padding:32px 0 38px; }
+.oc-heading p,.oc-kicker { color:#ed3440;font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:bold; }
+.oc-heading h1 { color:#fff;font-size:clamp(32px,5vw,54px);font-weight:300; }
+.oc-main { padding-bottom:60px; }
+.oc-panel { background:#191919;color:#ccc;border:1px solid #333;border-top:2px solid #bd101b;padding:28px;margin-bottom:24px;overflow-wrap:anywhere; }
+.oc-panel h2 { color:#fff;font-weight:400;font-size:25px; }
+.oc-narrow { max-width:660px;margin:0 auto 26px; }
+.oc-panel label { display:block;color:#ccc;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin:18px 0 8px; }
+.oc-panel .form-control,.oc-panel .form-select { background-color:#101010;color:#fff;border:1px solid #555;border-radius:0;padding:12px;color-scheme:dark; }
+.oc-panel .form-select { --bs-form-select-bg-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23cccccc' stroke-width='2' d='m2 5 6 6 6-6'/%3E%3C/svg%3E");padding-right:35px; }
+.oc-panel .form-control:focus,.oc-panel .form-select:focus { border-color:#d71920;box-shadow:0 0 0 2px #d7192030; }
+.oc-btn,.oc-outline { display:inline-block;padding:12px 20px;border:1px solid #bd101b;background:#bd101b;color:#fff;text-decoration:none;font-size:13px;cursor:pointer;text-align:center; }
+.oc-outline { border-color:#666;background:transparent; }
+.oc-btn:hover { color:#fff;background:#e31926; }
+.oc-outline:hover { color:#111;background:#fff; }
+.oc-table { width:100%;border-collapse:collapse;color:#ddd; }
+.oc-table th,.oc-table td { padding:14px;border-bottom:1px solid #383838;vertical-align:middle; }
+.oc-table th { color:#aaa;font-size:11px;letter-spacing:1px;text-transform:uppercase; }
+.oc-inline { display:flex;gap:8px;align-items:center;flex-wrap:wrap; }
+.oc-inline .form-select { width:auto; }
+.oc-car img { width:100%;height:240px;object-fit:contain;background:#111;margin-bottom:22px; }
+.oc-power { color:#fff;font-size:34px; }
+.oc-track { height:9px;background:#333;margin-top:10px; }
+.oc-track div { height:100%;background:#d71920; }
+.oc-text { white-space:pre-wrap;overflow-wrap:anywhere; }
+@media(max-width:768px) { .oc-panel { padding:18px; } .oc-table th,.oc-table td { padding:10px; } }

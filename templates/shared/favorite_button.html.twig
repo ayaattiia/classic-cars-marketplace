@@ -1,0 +1,27 @@
+{% if app.user %}
+
+    {% set estFavori = app.user.favoris.contains(voiture) %}
+
+    <form method="post"
+          action="{{ path('toggle_favori', {id: voiture.id}) }}"
+          class="favorite-form">
+
+        <input type="hidden"
+               name="_token"
+               value="{{ csrf_token('favori' ~ voiture.id) }}">
+
+        <input type="hidden"
+               name="retour"
+               value="{{ retour|default('collection') }}">
+
+        <button type="submit"
+                class="favorite-button {{ estFavori ? 'is-favorite' : '' }}"
+                aria-pressed="{{ estFavori ? 'true' : 'false' }}">
+
+            {{ estFavori ? '♥ Retirer des favoris' : '♡ Ajouter aux favoris' }}
+
+        </button>
+
+    </form>
+
+{% endif %}

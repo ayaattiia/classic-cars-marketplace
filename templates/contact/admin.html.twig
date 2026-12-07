@@ -1,0 +1,6 @@
+{% extends 'shared/extension_page.html.twig' %}
+{% block title %}Messages reçus.{% endblock %}
+{% block eyebrow %}ADMINISTRATION{% endblock %}
+{% block content %}
+{% for m in messages %}<article class="oc-panel"><p class="oc-kicker">{{ m.statut }} — {{ m.createdAt|date('d/m/Y H:i') }}</p><h2>{{ m.sujet }}</h2><p>{{ m.nom }} — {{ m.email }}</p><p class="oc-text">{{ m.message }}</p>{% if m.statut != 'lu' %}<form method="post" action="{{ path('app_message_read', {id:m.id}) }}"><input type="hidden" name="_token" value="{{ csrf_token('message' ~ m.id) }}"><button class="oc-btn">Marquer comme lu</button></form>{% endif %}</article>{% else %}<p class="oc-panel">Aucun message reçu.</p>{% endfor %}
+{% endblock %}

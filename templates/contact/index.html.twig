@@ -1,0 +1,12 @@
+{% extends 'shared/extension_page.html.twig' %}
+{% block title %}Contact us.{% endblock %}
+{% block eyebrow %}GET IN TOUCH{% endblock %}
+{% block content %}
+<form class="oc-panel oc-narrow" method="post" action="{{ path('app_contact') }}">
+<input type="hidden" name="_token" value="{{ csrf_token('contact') }}">
+<label for="nom">Nom</label><input class="form-control" id="nom" name="nom" required maxlength="100">
+<label for="email">Email</label><input class="form-control" id="email" name="email" type="email" required maxlength="180" value="{{ app.user ? app.user.email : '' }}">
+<label for="sujet">Sujet</label><input class="form-control" id="sujet" name="sujet" maxlength="150" required>
+<label for="message">Message</label><textarea class="form-control" id="message" name="message" rows="6" maxlength="5000" required></textarea><button class="oc-btn mt-4">Envoyer</button>
+</form>
+{% endblock %}

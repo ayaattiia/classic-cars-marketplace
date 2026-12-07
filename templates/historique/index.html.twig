@@ -1,0 +1,6 @@
+{% extends 'shared/extension_page.html.twig' %}
+{% block title %}Historique des actions.{% endblock %}
+{% block eyebrow %}ADMINISTRATION{% endblock %}
+{% block content %}
+<div class="oc-panel"><p>200 dernières actions enregistrées au maximum.</p><div class="table-responsive"><table class="oc-table"><thead><tr><th>Date</th><th>Administrateur</th><th>Action</th><th>Cible</th></tr></thead><tbody>{% for log in logs %}<tr><td>{{ log.createdAt|date('d/m/Y H:i:s') }}</td><td>{{ log.acteur }}</td><td>{{ log.action }}</td><td>{{ log.cible }}</td></tr>{% else %}<tr><td colspan="4">Aucune action enregistrée.</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

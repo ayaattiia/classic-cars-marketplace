@@ -1,38 +1,16 @@
 {% extends 'base.html.twig' %}
-
-{% block title %}Inscription{% endblock %}
-
+{% block title %}Inscription | Old Cars{% endblock %}
+{% block body_class %}form-page{% endblock %}
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ asset('css/forms.css') }}">{% endblock %}
 {% block body %}
-
-    <h1>Créer un compte</h1>
-
-    <div class="card shadow p-4 mx-auto"
-         style="max-width: 500px;">
-
-        {{ form_start(form) }}
-
-            {{ form_errors(form) }}
-
-            {{ form_row(form.email) }}
-
-            {{ form_row(form.plainPassword) }}
-
-            {{ form_widget(form.Register, {
-                'attr': {'class': 'btn btn-dark w-100'}
-            }) }}
-
-        {{ form_end(form) }}
-
-        <p class="text-center mt-3">
-
-            Déjà un compte ?
-
-            <a href="{{ path('app_login') }}">
-                Se connecter
-            </a>
-
-        </p>
-
-    </div>
-
+<div class="form-header"><p class="subtitle">Old Cars — Join the legend</p><h1>Créer un compte</h1><p class="description">Rejoignez les passionnés d'automobile.</p></div>
+<div class="oldcars-form oc-auth">
+    {{ form_start(form) }}
+    {{ form_errors(form) }}
+    {{ form_row(form.email) }}
+    {{ form_row(form.plainPassword) }}
+    {{ form_widget(form.Register) }}
+    {{ form_end(form) }}
+    <p class="text-center mt-4 mb-0">Déjà un compte ? <a href="{{ path('app_login') }}">Se connecter</a></p>
+</div>
 {% endblock %}

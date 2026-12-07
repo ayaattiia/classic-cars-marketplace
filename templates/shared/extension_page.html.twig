@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block body_class %}extension-page{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/extensions.css') }}">
+{% endblock %}
+
+{% block body %}
+
+    <div class="oc-header">
+
+        <p class="oc-eyebrow">
+            {% block eyebrow %}OLD CARS{% endblock %}
+        </p>
+
+        <h1>{{ block('title') }}</h1>
+
+    </div>
+
+    {% block content %}{% endblock %}
+
+{% endblock %}

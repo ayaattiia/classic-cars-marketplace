@@ -1,0 +1,13 @@
+.oldcars-nav .navbar-nav{gap:clamp(12px,2vw,28px)}
+.oldcars-nav .dropdown-menu{background:#191919;border:1px solid #444;min-width:235px}
+.oldcars-nav .dropdown-item{white-space:normal;padding:10px 16px;font-size:13px}
+.oldcars-nav .dropdown-item:hover{background:#333}
+.favorites-count{display:inline-block;background:#bd101b;color:white;border-radius:30px;padding:2px 7px;font-size:10px}
+.oc-auth{max-width:500px}.oc-auth a{color:#ff606b}.oc-auth p{color:#ccc}
+.favorite-form{margin:15px 0 0}.favorite-button{width:100%;padding:12px;border:1px solid #666;background:transparent;color:#fff;font-size:13px}.favorite-button:hover,.favorite-button.is-favorite{color:#ff6570;border-color:#d71920;background:#291216}
+.detail-actions .favorite-form{margin:0}.detail-actions .favorite-button{padding:14px 30px}
+.car-actions{flex-wrap:wrap}.car-actions .collection-btn-add{flex:0 0 100%;text-align:center}.car-actions form,.car-actions .collection-btn-edit{flex:1;min-width:0}.car-actions form button,.car-actions .collection-btn-edit{width:100%;padding:12px 8px;text-align:center}
+.empty-garage{background:#191919;border:1px solid #333;padding:50px 20px;text-align:center;color:#ccc}
+.oc-pagination{display:flex;align-items:center;justify-content:center;gap:18px;padding:20px 0 45px;color:#ccc;flex-wrap:wrap}.oc-pagination a{color:white;border:1px solid #777;padding:10px 16px;text-decoration:none}.oc-pagination a:hover{border-color:#d71920;background:#bd101b}
+.oc-final-footer{font-family:Arial,sans-serif;text-align:center;padding:35px 20px;background:#090909;border-top:1px solid #333;color:#aaa;margin-top:35px}.oc-final-footer strong{color:#fff;font-size:24px;font-style:italic;letter-spacing:3px}.oc-final-footer strong span{color:#d71920}.oc-final-footer p{margin:12px 0}.oc-final-footer a{color:#ff626c}.oc-final-footer small{display:block;margin-top:15px}
+@media(max-width:991px){.oldcars-nav .navbar-nav{gap:8px}.oldcars-nav .dropdown-menu{max-width:100%}.nav-account{padding-bottom:10px}}

@@ -1,0 +1,19 @@
+{% extends 'shared/extension_page.html.twig' %}
+{% block title %}Compare the legends.{% endblock %}
+{% block eyebrow %}AUTOMOTIVE HERITAGE{% endblock %}
+{% block content %}
+<form method="get" action="{{ path('app_comparaison') }}" class="oc-panel">
+    <div class="row g-3">
+        <div class="col-md-6"><label for="a">Première voiture</label><select id="a" name="a" required class="form-select"><option value="">Choisir</option>{% for v in voitures %}<option value="{{ v.id }}" {{ a == v.id ? 'selected' : '' }}>{{ v.marque.nomMarque }} — {{ v.nomVoiture }}</option>{% endfor %}</select></div>
+        <div class="col-md-6"><label for="b">Deuxième voiture</label><select id="b" name="b" required class="form-select"><option value="">Choisir</option>{% for v in voitures %}<option value="{{ v.id }}" {{ b == v.id ? 'selected' : '' }}>{{ v.marque.nomMarque }} — {{ v.nomVoiture }}</option>{% endfor %}</select></div>
+    </div>
+    <button class="oc-btn mt-4">Comparer</button> <a class="oc-outline mt-4" href="{{ path('app_comparaison') }}">Réinitialiser</a>
+</form>
+{% if premiere and seconde %}
+    <div class="row g-4">
+        {% for v in [premiere, seconde] %}
+        <div class="col-md-6"><article class="oc-panel oc-car h-100"><img src="{{ v.image }}" alt="{{ v.nomVoiture }}" onerror="this.style.display='none'"><p class="oc-kicker">{{ v.marque.nomMarque }}</p><h2>{{ v.nomVoiture }}</h2><p>Puissance</p><strong class="oc-power">{{ v.puissance }} ch</strong><div class="oc-track"><div style="width: {{ max(v.puissance, 0) / max(premiere.puissance, seconde.puissance, 1) * 100 }}%"></div></div><hr><p>Pays : {{ v.marque.paysOrigine }}</p><p class="oc-text">{{ v.caracteristique }}</p><a class="oc-outline" href="{{ path('app_detail', {id:v.id}) }}">Découvrir</a></article></div>
+        {% endfor %}
+    </div>
+{% elseif a or b %}<p class="oc-panel">Sélectionnez deux voitures différentes et disponibles.</p>{% endif %}
+{% endblock %}

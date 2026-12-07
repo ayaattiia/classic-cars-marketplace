@@ -1,0 +1,14 @@
+{% extends 'shared/extension_page.html.twig' %}
+{% block title %}My Profile.{% endblock %}
+{% block eyebrow %}MY ACCOUNT{% endblock %}
+{% block content %}
+<form class="oc-panel oc-narrow" method="post" action="{{ path('app_profile') }}">
+    <input type="hidden" name="_token" value="{{ csrf_token('profil') }}">
+    <p class="oc-kicker">{{ is_granted('ROLE_ADMIN') ? 'ADMIN' : 'USER' }}</p>
+    <label for="email">Adresse email</label><input class="form-control" id="email" name="email" type="email" required maxlength="180" value="{{ app.user.email }}" autocomplete="email">
+    <label for="current">Mot de passe actuel (obligatoire)</label><input class="form-control" id="current" name="current" type="password" required autocomplete="current-password">
+    <label for="password">Nouveau mot de passe (facultatif)</label><input class="form-control" id="password" name="password" type="password" minlength="8" maxlength="4096" autocomplete="new-password">
+    <label for="confirmation">Confirmer le nouveau mot de passe</label><input class="form-control" id="confirmation" name="confirmation" type="password" autocomplete="new-password">
+    <button class="oc-btn mt-4">Enregistrer</button>
+</form>
+{% endblock %}

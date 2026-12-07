@@ -1,0 +1,12 @@
+{% extends 'shared/extension_page.html.twig' %}
+{% block title %}Avis sur {{ voiture.nomVoiture }}.{% endblock %}
+{% block eyebrow %}COMMUNITY{% endblock %}
+{% block content %}
+<form class="oc-panel oc-narrow" method="post" action="{{ path('app_commentaires', {id:voiture.id}) }}">
+    <input type="hidden" name="_token" value="{{ csrf_token('avis' ~ voiture.id) }}">
+    <label for="note">Note</label><select class="form-select" id="note" name="note" required>{% for n in 1..5 %}<option value="{{ n }}">{{ n }}/5</option>{% endfor %}</select>
+    <label for="contenu">Votre avis</label><textarea class="form-control" id="contenu" name="contenu" required maxlength="1000" rows="4"></textarea><button class="oc-btn mt-4">Publier</button>
+</form>
+{% for c in avis %}<article class="oc-panel"><p class="oc-kicker">{{ c.note }}/5 — Membre #{{ c.user.id }}</p><p class="oc-text">{{ c.contenu }}</p><small>{{ c.createdAt|date('d/m/Y H:i') }}</small>{% if c.user.id == app.user.id or is_granted('ROLE_ADMIN') %}<form method="post" action="{{ path('app_commentaire_delete', {id:c.id}) }}" onsubmit="return confirm('Supprimer cet avis ?');"><input type="hidden" name="_token" value="{{ csrf_token('avis_delete' ~ c.id) }}"><button class="oc-outline mt-3">Supprimer</button></form>{% endif %}</article>{% else %}<p>Aucun avis pour cette voiture.</p>{% endfor %}
+<a class="oc-outline" href="{{ path('app_detail', {id:voiture.id}) }}">Retour à la voiture</a>
+{% endblock %}
